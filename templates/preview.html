@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your portfolio</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="previewpage">
+<header class="bar">
+  <strong>Your portfolio is ready</strong>
+  <nav>
+    <a href="{{ url_for('portfolio', pid=pid) }}" target="_blank" rel="noopener">Open in new tab</a>
+    <a href="{{ url_for('download', pid=pid) }}">Download HTML</a>
+    <a href="{{ url_for('profile_json', pid=pid) }}" target="_blank" rel="noopener">View parsed data</a>
+    <a class="primary" href="{{ url_for('index') }}">Upload another</a>
+  </nav>
+</header>
+<iframe title="Generated portfolio" src="{{ url_for('portfolio', pid=pid) }}"></iframe>
+</body>
+</html>

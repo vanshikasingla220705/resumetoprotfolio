@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume to Portfolio</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<main class="wrap">
+  <span class="badge">Resume &rarr; Portfolio</span>
+  <h1>Build your digital identity<br>from a single PDF.</h1>
+  <p class="lead">Upload your resume and get a clean, responsive portfolio website in seconds. No forms, no manual data entry.</p>
+
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+
+  <form id="f" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+    <label id="drop" class="drop" for="resume">
+      <strong id="dt">Drop your PDF here or click to browse</strong>
+      <span id="ds">PDF only &middot; up to 5 MB &middot; text-based (not scanned)</span>
+      <input id="resume" type="file" name="resume" accept="application/pdf,.pdf" required hidden>
+    </label>
+    <button id="go" type="submit">Generate portfolio</button>
+  </form>
+  <p class="hint">Tip: use a synthetic or anonymised resume for demos. Files are processed locally and only the generated site is stored.</p>
+</main>
+<script>
+const i = document.getElementById('resume'), d = document.getElementById('drop'), t = document.getElementById('dt'), s = document.getElementById('ds');
+function show() { if (i.files[0]) { t.textContent = i.files[0].name; s.textContent = (i.files[0].size/1024).toFixed(0) + ' KB selected'; } }
+i.addEventListener('change', show);
+['dragenter','dragover'].forEach(e => d.addEventListener(e, ev => { ev.preventDefault(); d.classList.add('on'); }));
+['dragleave','drop'].forEach(e => d.addEventListener(e, ev => { ev.preventDefault(); d.classList.remove('on'); }));
+d.addEventListener('drop', ev => { if (ev.dataTransfer.files.length) { i.files = ev.dataTransfer.files; show(); } });
+document.getElementById('f').addEventListener('submit', () => { const b = document.getElementById('go'); b.disabled = true; b.textContent = 'Generating…'; });
+</script>
+</body>
+</html>

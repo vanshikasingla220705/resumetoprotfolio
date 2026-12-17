@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ p.name or 'Portfolio' }}{% if p.headline %} | {{ p.headline }}{% endif %}</title>
+<meta name="description" content="{{ (p.about or p.headline or 'Personal portfolio')[:150] }}">
+<style>
+:root{--bg:#f7f8fc;--surface:#fff;--ink:#14172b;--mute:#5b6483;--line:#e4e7f2;--acc:#4f46e5;--acc2:#0ea5a4;--chip:#eef0ff;--hero:linear-gradient(135deg,#1e1b4b,#312e81 55%,#0f766e)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1020;--surface:#141a30;--ink:#eaedf9;--mute:#a1abc9;--line:#252d4d;--acc:#8b93ff;--acc2:#5eead4;--chip:#1d2548}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--acc)}
+nav.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,5vw,56px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--mute);text-decoration:none;font-size:.92rem}.links a:hover{color:var(--acc)}
+.hero{background:var(--hero);color:#fff;padding:clamp(56px,10vw,120px) clamp(16px,5vw,56px)}
+.hero .in{max-width:1000px;margin:auto;display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.avatar{width:104px;height:104px;border-radius:28px;display:grid;place-items:center;font-size:2.4rem;font-weight:800;background:#ffffff1f;border:1px solid #ffffff40}
+.hero small{opacity:.8;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:6px 0 8px}
+.hero p{font-size:1.2rem;opacity:.9;margin:0 0 18px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pills a{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:8px 14px;border-radius:99px;font-size:.9rem}.pills a:hover{background:#ffffff22}
+main{max-width:1000px;margin:auto;padding:0 clamp(16px,5vw,32px) 40px}
+section{padding:48px 0 8px}
+h2{font-size:1.6rem;margin:0 0 22px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,var(--acc),transparent);opacity:.35}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 2px #0000000a}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.card h3{margin:0;font-size:1.08rem}.sub{color:var(--mute);margin:2px 0 0}
+.date{font-size:.85rem;color:var(--acc);background:var(--chip);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.card ul{margin:12px 0 0;padding-left:20px;color:var(--ink)}.card li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--chip);color:var(--acc);padding:5px 12px;border-radius:99px;font-size:.85rem;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.grid .card{margin:0}
+.cat{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0}
+.about{font-size:1.1rem;color:var(--ink);max-width:760px}
+.contact a.big{display:inline-block;margin:4px 10px 4px 0}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:32px 16px 48px}
+@media (max-width:600px){.links{display:none}.avatar{width:80px;height:80px;font-size:1.8rem;border-radius:22px}}
+</style>
+</head>
+<body>
+<nav class="top">
+  <a class="logo" href="#top">{{ initials }}</a>
+  <div class="links">
+    {% if show.about %}<a href="#about">About</a>{% endif %}
+    {% if show.experience %}<a href="#experience">Experience</a>{% endif %}
+    {% if show.education %}<a href="#education">Education</a>{% endif %}
+    {% if show.skills %}<a href="#skills">Skills</a>{% endif %}
+    {% if show.projects %}<a href="#projects">Projects</a>{% endif %}
+    {% if show.certifications %}<a href="#achievements">Achievements</a>{% endif %}
+    {% if show.contact %}<a href="#contact">Contact</a>{% endif %}
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="in">
+    <div class="avatar" aria-hidden="true">{{ initials }}</div>
+    <div>
+      <small>Hello, I'm</small>
+      <h1>{{ p.name or 'Your Name' }}</h1>
+      {% if p.headline %}<p>{{ p.headline }}</p>{% endif %}
+      <div class="pills">
+        {% if p.contact.email %}<a href="mailto:{{ p.contact.email }}">Email me</a>{% endif %}
+        {% for l in p.contact.links %}<a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>{% endfor %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+{% if show.about %}<section id="about"><h2>About me</h2><p class="about">{{ p.about }}</p></section>{% endif %}
+
+{% if show.experience %}<section id="experience"><h2>Experience</h2>
+{% for e in p.experience %}<article class="card">
+  <div class="row"><div><h3>{{ e.title }}</h3>{% if e.subtitle %}<p class="sub">{{ e.subtitle }}</p>{% endif %}</div>{% if e.date %}<span class="date">{{ e.date }}</span>{% endif %}</div>
+  {% if e.bullets %}<ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+</article>{% endfor %}</section>{% endif %}
+
+{% if show.education %}<section id="education"><h2>Education</h2>
+{% for e in p.education %}<article class="card">
+  <div class="row"><div><h3>{{ e.title }}</h3>{% if e.subtitle %}<p class="sub">{{ e.subtitle }}</p>{% endif %}</div>{% if e.date %}<span class="date">{{ e.date }}</span>{% endif %}</div>
+  {% if e.bullets %}<ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+</article>{% endfor %}</section>{% endif %}
+
+{% if show.skills %}<section id="skills"><h2>Skills</h2>
+<div class="grid">{% for g in p.skills %}<div class="card">
+  {% if g.category %}<p class="cat">{{ g.category }}</p>{% endif %}
+  <div class="chips">{% for s in g['items'] %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+</div>{% endfor %}</div></section>{% endif %}
+
+{% if show.projects %}<section id="projects"><h2>Projects</h2>
+<div class="grid">{% for pr in p.projects %}<article class="card">
+  <div class="row"><h3>{{ pr.title }}</h3>{% if pr.date %}<span class="date">{{ pr.date }}</span>{% endif %}</div>
+  {% if pr.description %}<p class="sub">{{ pr.description }}</p>{% endif %}
+  {% if pr.bullets %}<ul>{% for b in pr.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+  {% if pr.tech %}<div class="chips">{% for t in pr.tech %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+  {% if pr.link %}<p><a href="{{ pr.link }}" target="_blank" rel="noopener noreferrer">View project &rarr;</a></p>{% endif %}
+</article>{% endfor %}</div></section>{% endif %}
+
+{% if show.certifications %}<section id="achievements"><h2>Certifications &amp; Achievements</h2>
+<div class="grid">
+{% if p.certifications %}<div class="card"><p class="cat">Certifications</p><ul>{% for c in p.certifications %}<li>{{ c }}</li>{% endfor %}</ul></div>{% endif %}
+{% if p.achievements %}<div class="card"><p class="cat">Achievements</p><ul>{% for c in p.achievements %}<li>{{ c }}</li>{% endfor %}</ul></div>{% endif %}
+</div></section>{% endif %}
+
+{% if show.contact %}<section id="contact" class="contact"><h2>Contact</h2>
+<div class="card">
+  {% if p.contact.email %}<p>Email: <a href="mailto:{{ p.contact.email }}">{{ p.contact.email }}</a></p>{% endif %}
+  {% if p.contact.phone %}<p>Phone: {{ p.contact.phone }}</p>{% endif %}
+  {% if p.contact.location %}<p>Location: {{ p.contact.location }}</p>{% endif %}
+  {% for l in p.contact.links %}<a class="big" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }} &rarr;</a>{% endfor %}
+</div></section>{% endif %}
+</main>
+<footer>&copy; {{ p.name }} &middot; Generated with Resume to Portfolio</footer>
+</body>
+</html>
